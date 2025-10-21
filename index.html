@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支出記録アプリ - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- メインコンテナ -->
+    <div class="container">
+        <!-- ヘッダー部分 -->
+        <header class="header">
+            <h1>💰 支出記録アプリ</h1>
+            <p class="subtitle">家計管理を簡単に</p>
+        </header>
+
+        <!-- 合計金額表示エリア -->
+        <section class="total-section">
+            <div class="total-amount" id="total-amount">
+                合計: ¥0
+            </div>
+        </section>
+
+        <!-- 入力フォームエリア -->
+        <section class="form-section">
+            <h2>支出を追加</h2>
+            <form id="expense-form" class="expense-form">
+                <!-- 日付入力 -->
+                <div class="form-group">
+                    <label for="date">日付 <span class="required">*</span></label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <!-- カテゴリ選択 -->
+                <div class="form-group">
+                    <label for="category">カテゴリ</label>
+                    <select id="category" name="category" required>
+                        <option value="">カテゴリを選択してください</option>
+                        <option value="category_001">🍽️ 食費</option>
+                        <option value="category_002">🚌 交通</option>
+                        <option value="category_003">🎬 娯楽</option>
+                        <option value="category_004">📝 その他</option>
+                    </select>
+                </div>
+
+                <!-- 金額入力 -->
+                <div class="form-group">
+                    <label for="amount">金額 <span class="required">*</span></label>
+                    <input type="number" id="amount" name="amount" min="0" step="1" placeholder="例: 1500" required>
+                </div>
+
+                <!-- メモ入力 -->
+                <div class="form-group">
+                    <label for="memo">メモ</label>
+                    <textarea id="memo" name="memo" placeholder="支出の詳細を入力してください（任意）" maxlength="200"></textarea>
+                </div>
+
+                <!-- 送信ボタン -->
+                <button type="submit" class="submit-btn">追加</button>
+            </form>
+
+            <!-- エラーメッセージ表示エリア -->
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </section>
+
+        <!-- 検索エリア -->
+        <section class="search-section">
+            <h2>支出を検索</h2>
+            <div class="search-form">
+                <!-- カテゴリ検索 -->
+                <div class="search-group">
+                    <label for="search-category">カテゴリ</label>
+                    <select id="search-category" class="search-select">
+                        <option value="">すべてのカテゴリ</option>
+                        <option value="category_001">🍽️ 食費</option>
+                        <option value="category_002">🚌 交通</option>
+                        <option value="category_003">🎬 娯楽</option>
+                        <option value="category_004">📝 その他</option>
+                    </select>
+                </div>
+
+                <!-- 期間検索 -->
+                <div class="search-group">
+                    <label for="search-period">期間</label>
+                    <select id="search-period" class="search-select">
+                        <option value="">すべての期間</option>
+                        <option value="today">今日</option>
+                        <option value="week">今週</option>
+                        <option value="month">今月</option>
+                        <option value="year">今年</option>
+                    </select>
+                </div>
+
+                <!-- 金額範囲検索 -->
+                <div class="search-group">
+                    <label for="search-amount">金額範囲</label>
+                    <select id="search-amount" class="search-select">
+                        <option value="">すべての金額</option>
+                        <option value="0-500">¥0 - ¥500</option>
+                        <option value="500-1000">¥500 - ¥1,000</option>
+                        <option value="1000-3000">¥1,000 - ¥3,000</option>
+                        <option value="3000-5000">¥3,000 - ¥5,000</option>
+                        <option value="5000+">¥5,000以上</option>
+                    </select>
+                </div>
+
+                <!-- 検索ボタン -->
+                <div class="search-buttons">
+                    <button type="button" id="search-btn" class="search-btn">検索</button>
+                    <button type="button" id="clear-search" class="clear-btn">クリア</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 支出一覧表示エリア -->
+        <section class="list-section">
+            <h2>支出一覧</h2>
+            <div class="table-container">
+                <table class="expense-table">
+                    <thead>
+                        <tr>
+                            <th>日付</th>
+                            <th>カテゴリ</th>
+                            <th>金額</th>
+                            <th>メモ</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-list">
+                        <!-- 支出データがここに動的に挿入されます -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- データが無い場合の表示 -->
+            <div id="no-data" class="no-data" style="display: none;">
+                <p>📝 まだ支出が登録されていません</p>
+                <p>上記のフォームから支出を追加してください</p>
+            </div>
+        </section>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <p>&copy; 2024 支出記録アプリ - localStorageでデータを保存</p>
+        </footer>
+    </div>
+
+    <!-- JavaScriptファイルの読み込み -->
+    <script src="main.js"></script>
+</body>
+</html>
